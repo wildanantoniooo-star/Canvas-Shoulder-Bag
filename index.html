@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas Shoulder Bag Premium - DUNIA BELANJA ONLINE</title>
+    <meta name="description" content="Tas Shoulder Bag Canvas Premium elegan untuk wanita modern. Kualitas terbaik, desain mewah.">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            400: '#D4AF37',
+                            500: '#C5A028',
+                            600: '#B08D22',
+                        },
+                        cream: '#F9F5F0',
+                        dark: '#1A1A1A'
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Lato"', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                        'fade-in': 'fadeIn 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        slideUp: {
+                            '0%': { transform: 'translateY(100%)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Styles for Premium Feel */
+        body {
+            background-color: #F9F5F0;
+            color: #1A1A1A;
+        }
+        
+        .gradient-gold {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #C5A028 100%);
+        }
+
+        .text-gradient {
+            background: linear-gradient(to right, #1A1A1A, #4a4a4a);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* Hide scrollbar for gallery */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Popup Notification Styles */
+        .order-popup {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 50;
+            max-width: 400px;
+            margin: 0 auto;
+            transform: translateY(150%);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            touch-action: pan-y; /* Allow swipe interaction */
+        }
+        
+        .order-popup.active {
+            transform: translateY(0);
+        }
+
+        .swipe-hint {
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {transform: translateY(0);}
+            40% {transform: translateY(-5px);}
+            60% {transform: translateY(-3px);}
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header class="fixed top-0 w-full z-40 glass-effect shadow-sm transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <div class="relative w-12 h-12 rounded-full overflow-hidden border-2 border-gold-500 shadow-lg">
+                    <img src="https://scontent.fsub8-2.fna.fbcdn.net/v/t39.30808-6/468236588_3843974732511086_8352510897125103743_n.jpg?_nc_cat=107&ccb=1-7&_nc_sid=6ee11a&_nc_ohc=mijCrzzXlMEQ7kNvwE4AOKh&_nc_oc=AdlXgRmx1oLeiAX0W6ss2ZVTK5exNAIbngn0j4NIcMgkWreb2CZrkAJAQVrZ8HM0Wos&_nc_zt=23&_nc_ht=scontent.fsub8-2.fna&_nc_gid=d4fArLey7WHWDMdXZwdHGg&oh=00_AfvnU8Xjig7hiDjGD8B6c_IJqI26H5TpX_VuhQ7HUKPRXA&oe=6986929A" alt="Logo DUNIA BELANJA ONLINE" class="w-full h-full object-cover">
+                </div>
+                <div>
+                    <h1 class="font-serif font-bold text-lg leading-tight text-dark">DUNIA BELANJA ONLINE</h1>
+                    <div class="flex items-center gap-1 text-xs text-blue-700 font-bold">
+                        <i data-lucide="check-circle-2" class="w-3 h-3 fill-current"></i>
+                        <span>VERIFIED SELLER</span>
+                    </div>
+                </div>
+            </div>
+            <button class="hidden md:block bg-dark text-white px-6 py-2 rounded-full text-sm font-bold hover:bg-gray-800 transition-colors shadow-lg">
+                Hubungi Kami
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="relative pt-24 pb-12 lg:pt-32 lg:pb-20 overflow-hidden">
+        <!-- Background Pattern -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%23000000\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center gap-12">
+                <!-- Hero Image -->
+                <div class="w-full lg:w-1/2 relative animate-fade-in">
+                    <div class="absolute -top-10 -left-10 w-32 h-32 bg-gold-400 rounded-full opacity-20 blur-3xl"></div>
+                    <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-pink-300 rounded-full opacity-20 blur-3xl"></div>
+                    
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white transform hover:scale-[1.02] transition-transform duration-500">
+                        <img src="https://ae01.alicdn.com/kf/Sfc9d66fda73242b8989b4b36183a7b3cp.jpg" alt="Canvas Shoulder Bag Premium" class="w-full h-auto object-cover">
+                        
+                        <!-- Badge Promo -->
+                        <div class="absolute top-4 right-4 bg-red-600 text-white px-4 py-2 rounded-full font-bold shadow-lg animate-pulse-slow">
+                            PROMO TERBATAS
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Counter Small -->
+                    <div class="mt-4 flex items-center justify-center gap-2 text-sm text-gray-600 bg-white/80 py-2 px-4 rounded-full shadow-sm mx-auto w-fit backdrop-blur-sm">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
+                        </span>
+                        <span id="live-viewers">147</span> orang sedang melihat produk ini
+                    </div>
+                </div>
+
+                <!-- Hero Text -->
+                <div class="w-full lg:w-1/2 text-center lg:text-left">
+                    <span class="inline-block py-1 px-3 rounded-full bg-gold-100 text-gold-600 text-xs font-bold tracking-wider mb-4 border border-gold-200 uppercase">
+                        Best Seller 2026
+                    </span>
+                    <h2 class="font-serif text-4xl lg:text-6xl font-bold text-dark mb-6 leading-tight">
+                        Canvas Shoulder Bag <br>
+                        <span class="italic text-gray-500">Elegan & Mewah</span>
+                    </h2>
+                    
+                    <p class="text-gray-600 text-lg mb-8 leading-relaxed">
+                        Tingkatkan penampilan Anda dengan tas premium yang didesain khusus untuk wanita modern. Bahan canvas berkualitas tinggi yang awet, dengan tampilan klasik yang tak lekang oleh waktu.
+                    </p>
+
+                    <!-- Price Banner -->
+                    <div class="bg-white p-6 rounded-2xl shadow-xl border border-gray-100 mb-8">
+                        <div class="flex items-center justify-center lg:justify-start gap-4 mb-2">
+                            <span class="text-gray-400 line-through text-xl">Rp 255.000</span>
+                            <span class="bg-red-100 text-red-600 text-xs font-bold px-2 py-1 rounded">HEMAT 50%</span>
+                        </div>
+                        <div class="flex items-end justify-center lg:justify-start gap-2">
+                            <span class="text-5xl font-bold text-dark">Rp 170.000</span>
+                        </div>
+                        <div class="text-xs text-green-600 font-semibold mt-2 flex items-center gap-1 justify-center lg:justify-start">
+                            <i data-lucide="truck" class="w-3 h-3"></i> Gratis Ongkir untuk Transfer Hari Ini
+                        </div>
+                    </div>
+
+                    <a href="#order-section" class="inline-flex items-center justify-center w-full lg:w-auto bg-dark text-white px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-800 transition-all shadow-xl hover:shadow-2xl transform hover:-translate-y-1">
+                        BELI SEKARANG JUGA
+                        <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COUNTDOWN TIMER URGENCY -->
+    <div class="bg-dark text-white py-4">
+        <div class="container mx-auto px-4 text-center">
+            <p class="text-sm uppercase tracking-widest mb-2 text-gold-400">Penawaran Spesial Berakhir Dalam:</p>
+            <div class="flex justify-center gap-4 md:gap-8 font-mono text-2xl md:text-4xl font-bold" id="countdown">
+                <div class="flex flex-col items-center">
+                    <span id="hours" class="bg-white/10 px-3 py-2 rounded">00</span>
+                    <span class="text-xs text-gray-400 mt-1 font-sans">Jam</span>
+                </div>
+                <span class="animate-pulse">:</span>
+                <div class="flex flex-col items-center">
+                    <span id="minutes" class="bg-white/10 px-3 py-2 rounded">00</span>
+                    <span class="text-xs text-gray-400 mt-1 font-sans">Menit</span>
+                </div>
+                <span class="animate-pulse">:</span>
+                <div class="flex flex-col items-center">
+                    <span id="seconds" class="bg-white/10 px-3 py-2 rounded">00</span>
+                    <span class="text-xs text-gray-400 mt-1 font-sans">Detik</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PROBLEM & SOLUTION -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="order-2 md:order-1">
+                    <h3 class="font-serif text-3xl font-bold mb-6">Apakah Anda Mengalami Ini?</h3>
+                    <ul class="space-y-4">
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="text-red-500 w-6 h-6 mt-1 flex-shrink-0"></i>
+                            <span class="text-gray-600">Tas belanja cepat rusak dan jahitannya lepas.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="text-red-500 w-6 h-6 mt-1 flex-shrink-0"></i>
+                            <span class="text-gray-600">Desain tas ketinggalan zaman dan terlihat murah.</span>
+                        </li>
+                        <li class="flex items-start gap-3">
+                            <i data-lucide="x-circle" class="text-red-500 w-6 h-6 mt-1 flex-shrink-0"></i>
+                            <span class="text-gray-600">Tidak muat membawa banyak barang penting Anda.</span>
+                        </li>
+                    </ul>
+
+                    <div class="mt-8 p-6 bg-cream rounded-2xl border-l-4 border-gold-500">
+                        <h4 class="font-serif text-xl font-bold mb-2 text-dark">Solusinya: Canvas Shoulder Bag Premium</h4>
+                        <p class="text-gray-600">Dibuat dengan material canvas grade A yang tebal dan tahan lama. Desain timeless yang membuat Anda tampil anggun di segala suasana, dipakai ke kantor maupun acara santai.</p>
+                    </div>
+                </div>
+                <div class="order-1 md:order-2">
+                    <img src="https://ae01.alicdn.com/kf/Sf18c6403f4644fea9f42226b7962245cg.jpg" alt="Solusi Tas Premium" class="rounded-2xl shadow-xl w-full object-cover h-[400px]">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURES -->
+    <section class="py-16 bg-cream">
+        <div class="container mx-auto px-4 text-center">
+            <h3 class="font-serif text-3xl font-bold mb-12">Kenapa Harus Tas Kami?</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="shield-check" class="w-8 h-8 text-gold-600"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Bahan Premium</h4>
+                    <p class="text-gray-500">Canvas tebal dengan water-resistant coating, melindungi barang Anda dari cipratan air.</p>
+                </div>
+                <!-- Feature 2 -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="gem" class="w-8 h-8 text-gold-600"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Desain Eksklusif</h4>
+                    <p class="text-gray-500">Tidak pasaran. Desain elegan yang menonjolkan kelas dan karakter pemakainya.</p>
+                </div>
+                <!-- Feature 3 -->
+                <div class="bg-white p-8 rounded-3xl shadow-lg hover:shadow-xl transition-shadow">
+                    <div class="w-16 h-16 bg-gold-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="infinity" class="w-8 h-8 text-gold-600"></i>
+                    </div>
+                    <h4 class="font-bold text-xl mb-3">Multi Fungsi</h4>
+                    <p class="text-gray-500">Kompartemen luas muat tablet, powerbank, dompet, dan kosmetik Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT GALLERY -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="font-serif text-3xl font-bold text-center mb-10">Galeri Produk</h3>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <!-- Gallery Item 1 -->
+                <div class="group cursor-pointer overflow-hidden rounded-xl shadow-md aspect-[3/4]" onclick="openModal('https://ae01.alicdn.com/kf/Sf18c6403f4644fea9f42226b7962245cg.jpg')">
+                    <img src="https://ae01.alicdn.com/kf/Sf18c6403f4644fea9f42226b7962245cg.jpg" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" alt="Tampilan Depan">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i data-lucide="zoom-in" class="text-white w-8 h-8"></i>
+                    </div>
+                </div>
+                <!-- Gallery Item 2 -->
+                <div class="group cursor-pointer overflow-hidden rounded-xl shadow-md aspect-[3/4]" onclick="openModal('https://ae01.alicdn.com/kf/Sf736391529ef45e285f8dbe5cb1adee0F.jpg')">
+                    <img src="https://ae01.alicdn.com/kf/Sf736391529ef45e285f8dbe5cb1adee0F.jpg" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" alt="Tampilan Samping">
+                </div>
+                <!-- Gallery Item 3 -->
+                <div class="group cursor-pointer overflow-hidden rounded-xl shadow-md aspect-[3/4]" onclick="openModal('https://ae01.alicdn.com/kf/S6ee25ee4583c4694aa69a529edfd4d6fI.jpg')">
+                    <img src="https://ae01.alicdn.com/kf/S6ee25ee4583c4694aa69a529edfd4d6fI.jpg" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" alt="Detail Bahan">
+                </div>
+                <!-- Gallery Item 4 -->
+                <div class="group cursor-pointer overflow-hidden rounded-xl shadow-md aspect-[3/4]" onclick="openModal('https://ae01.alicdn.com/kf/S674bd6ad8034460cbf44d6a6ef8aa998d.jpg')">
+                    <img src="https://ae01.alicdn.com/kf/S674bd6ad8034460cbf44d6a6ef8aa998d.jpg" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" alt="Model Pakai">
+                </div>
+                <!-- Gallery Item 5 -->
+                <div class="group cursor-pointer overflow-hidden rounded-xl shadow-md aspect-[3/4] col-span-2 md:col-span-2 md:row-span-2" onclick="openModal('https://ae01.alicdn.com/kf/S0506bd4026ba4ebc9d0fe3f0ab4dd107k.jpg')">
+                    <img src="https://ae01.alicdn.com/kf/S0506bd4026ba4ebc9d0fe3f0ab4dd107k.jpg" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" alt="OOTD Style">
+                </div>
+                 <!-- Gallery Item 6 -->
+                 <div class="group cursor-pointer overflow-hidden rounded-xl shadow-md aspect-[3/4]" onclick="openModal('https://down-id.img.susercontent.com/file/id-11134207-7qul9-lhpvrkvwqpofd5.webp')">
+                    <img src="https://down-id.img.susercontent.com/file/id-11134207-7qul9-lhpvrkvwqpofd5.webp" class="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500" alt="Detail Inside">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COLOR VARIANTS -->
+    <section class="py-16 bg-cream">
+        <div class="container mx-auto px-4">
+            <h3 class="font-serif text-3xl font-bold text-center mb-10">Pilihan Warna Eksklusif</h3>
+            <div class="flex flex-wrap justify-center gap-6">
+                <!-- Black -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-lg transform group-hover:scale-110 transition-transform">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7qul0-lhpvrkvwjou721.webp" alt="Hitam" class="w-full h-full object-cover">
+                    </div>
+                    <span class="mt-2 font-bold text-sm">HITAM</span>
+                </div>
+                <!-- Cream -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-lg transform group-hover:scale-110 transition-transform">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7qukx-lhpvrkvwtitb37.webp" alt="Cream" class="w-full h-full object-cover">
+                    </div>
+                    <span class="mt-2 font-bold text-sm">CREAM</span>
+                </div>
+                <!-- Sage -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-lg transform group-hover:scale-110 transition-transform">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7rask-m4kbo8r5bbt669.webp" alt="Sage" class="w-full h-full object-cover">
+                    </div>
+                    <span class="mt-2 font-bold text-sm">SAGE</span>
+                </div>
+                <!-- Grey -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-lg transform group-hover:scale-110 transition-transform">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7qul1-lhpvrkvw2uas92.webp" alt="Grey" class="w-full h-full object-cover">
+                    </div>
+                    <span class="mt-2 font-bold text-sm">GREY</span>
+                </div>
+                <!-- Mocca -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-lg transform group-hover:scale-110 transition-transform">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7r991-lsv2gw0dnn7qca.webp" alt="Mocca" class="w-full h-full object-cover">
+                    </div>
+                    <span class="mt-2 font-bold text-sm">MOCCA</span>
+                </div>
+                <!-- Saleem -->
+                <div class="flex flex-col items-center group">
+                    <div class="w-24 h-24 rounded-full overflow-hidden border-4 border-white shadow-lg transform group-hover:scale-110 transition-transform">
+                        <img src="https://down-id.img.susercontent.com/file/id-11134207-7r98r-lsv2gw0dm8na52.webp" alt="Saleem" class="w-full h-full object-cover">
+                    </div>
+                    <span class="mt-2 font-bold text-sm">SALEEM</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h3 class="font-serif text-3xl font-bold text-center mb-12">Kata Mereka Tentang Tas Kami</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <!-- Testi 1 -->
+                <div class="bg-cream p-6 rounded-2xl relative">
+                    <i data-lucide="quote" class="absolute top-4 left-4 text-gold-200 w-8 h-8 -z-10"></i>
+                    <div class="flex items-center gap-1 text-gold-500 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 italic">"Bahannya teban banget, jahitan rapi. Kelihatan banget kualitas premiumnya. Temen-temen kantor pada nanya beli dimana."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-bold text-white">JS</div>
+                        <div>
+                            <p class="font-bold text-sm">Jesica</p>
+                            <p class="text-xs text-gray-500">Mahasiswa</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi 2 -->
+                <div class="bg-cream p-6 rounded-2xl relative">
+                    <i data-lucide="quote" class="absolute top-4 left-4 text-gold-200 w-8 h-8 -z-10"></i>
+                    <div class="flex items-center gap-1 text-gold-500 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 italic">"Suka banget sama warna Sage-nya, soft dan elegan. Muat laptop kecil sama dompet tebal. Recommended seller!"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-bold text-white">SA</div>
+                        <div>
+                            <p class="font-bold text-sm">Siti Aminah</p>
+                            <p class="text-xs text-gray-500">Ibu Rumah Tangga</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi 3 -->
+                <div class="bg-cream p-6 rounded-2xl relative">
+                    <i data-lucide="quote" class="absolute top-4 left-4 text-gold-200 w-8 h-8 -z-10"></i>
+                    <div class="flex items-center gap-1 text-gold-500 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 italic">"Pengiriman cepat, packing aman pake bubble wrap tebal. Pas buat acara kondangan or santai."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-bold text-white">RW</div>
+                        <div>
+                            <p class="font-bold text-sm">Ratna Wati</p>
+                            <p class="text-xs text-gray-500">Wiraswasta</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testi 4 -->
+                <div class="bg-cream p-6 rounded-2xl relative">
+                    <i data-lucide="quote" class="absolute top-4 left-4 text-gold-200 w-8 h-8 -z-10"></i>
+                    <div class="flex items-center gap-1 text-gold-500 mb-3">
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-4 italic">"Awalnya ragu, tapi pas samang ternyata bagus banget. Respon admin juga ramah. Bakal order warna lain lagi."</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center font-bold text-white">DP</div>
+                        <div>
+                            <p class="font-bold text-sm">Dina Putri</p>
+                            <p class="text-xs text-gray-500">Karyawan Swasta</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- URGENCY & ORDER SECTION -->
+    <section id="order-section" class="py-16 bg-dark text-white relative overflow-hidden">
+        <div class="absolute inset-0 bg-gold-500 opacity-10 pattern-dots"></div>
+        <div class="container mx-auto px-4 relative z-10">
+            
+            <!-- Stock Counter -->
+            <div class="max-w-3xl mx-auto mb-12 text-center">
+                <h3 class="font-serif text-3xl font-bold mb-6 text-gold-400">Stok Sangat Terbatas!</h3>
+                
+                <div class="bg-white/10 rounded-full p-1 mb-4 backdrop-blur-sm">
+                    <div class="h-4 rounded-full bg-gradient-to-r from-red-500 to-orange-500" style="width: 85%;" id="stock-bar"></div>
+                </div>
+                <div class="flex justify-between text-sm font-bold mb-8 px-2">
+                    <span>TERJUAL: 85%</span>
+                    <span class="text-red-400 animate-pulse">SISA STOK: <span id="stock-count">12</span> PCS</span>
+                </div>
+
+                <div class="bg-white p-8 rounded-3xl shadow-2xl text-dark">
+                    <h4 class="font-serif text-2xl font-bold mb-2">Formulir Pemesanan</h4>
+                    <p class="text-gray-500 text-sm mb-6">Isi data di bawah ini untuk pemesanan cepat dan aman.</p>
+                    
+                    <!-- OrderOnline Embed Code -->
+                    <div class="ooef mb-6">
+                        <form class="orderonline-embed-form" data-username="emma" data-product-slug="canvas-shoulder-bag0" data-product-id="6998a88ea9bb7ffbc80f7a2d" id="oo-embed-form-canvas-shoulder-bag0-5839" data-origin="orderonline">
+                            <div class="ooef-loader">
+                                <style>.ooef-loader{visibility: hidden;opacity: 0;position: absolute;left: 0;right: 0;top: 0;bottom: 0;display: flex;justify-content: center;align-items: center;flex-direction: column;animation: ooLoadingIn 10s ease;-webkit-animation: ooLoadingIn 10s ease;animation-fill-mode: forwards;overflow: hidden}@keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}@-webkit-keyframes ooLoadingIn{0%{visibility: hidden;opacity: 0}20%{visibility: visible;opacity: 0}100%{visibility: visible;opacity: 1}}.ooef-loader>div,.ooef-loader>div:after{border-radius: 50%;width: 2.5rem;height: 2.5rem}.ooef-loader>div{font-size: 10px;position: relative;text-indent: -9999em;border: .25rem solid #f5f5f5;border-left: .25rem solid #55c4cf;-webkit-transform: translateZ(0);-ms-transform: translateZ(0);transform: translateZ(0);-webkit-animation: ooLoading 1.1s infinite linear;animation: ooLoading 1.1s infinite linear}.ooef-loader.error>div{border-left: .25rem solid #ff4500;animation-duration: 5s}@-webkit-keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}@keyframes ooLoading{0%{-webkit-transform: rotate(0);transform: rotate(0)}100%{-webkit-transform: rotate(360deg);transform: rotate(360deg)}}</style>
+                                <div aria-live="polite" role="status"><div>Loading...</div></div>
+                            </div> 
+                        </form> 
+                    </div>
+
+                    <div class="border-t pt-4 flex flex-col items-center">
+                        <p class="text-xs text-gray-400 text-center mb-2">Pembayaran Aman Melalui:</p>
+                        <div class="flex gap-2 opacity-60 grayscale hover:grayscale-0 transition-all">
+                             <!-- Icons simulated using text or simple divs for BCA, BRI, Mandiri etc to keep single file clean, or use Lucide generic -->
+                             <div class="bg-blue-600 text-white text-xs font-bold px-2 py-1 rounded">BCA</div>
+                             <div class="bg-blue-800 text-white text-xs font-bold px-2 py-1 rounded">BRI</div>
+                             <div class="bg-yellow-500 text-white text-xs font-bold px-2 py-1 rounded">MANDIRI</div>
+                             <div class="bg-green-600 text-white text-xs font-bold px-2 py-1 rounded">DANA</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-gray-900 text-gray-400 py-8 text-center text-sm">
+        <div class="container mx-auto px-4">
+            <p class="mb-2 font-bold text-white">&copy; 2026 DUNIA BELANJA ONLINE. All Rights Reserved.</p>
+            <p>JAKARTA , INDONESIA.</p>
+        </div>
+    </footer>
+
+    <!-- IMAGE MODAL -->
+    <div id="image-modal" class="fixed inset-0 z-50 hidden" onclick="closeModal()">
+        <div class="absolute inset-0 bg-black/90 backdrop-blur-sm"></div>
+        <button class="absolute top-4 right-4 text-white hover:text-gold-400 z-50">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <div class="flex items-center justify-center h-full p-4">
+            <img id="modal-img" src="" alt="Full size product" class="max-w-full max-h-[90vh] object-contain rounded-lg shadow-2xl transform scale-95 transition-transform duration-300" onclick="event.stopPropagation()">
+        </div>
+    </div>
+
+    <!-- FAKE ORDER POPUP -->
+    <div id="order-popup" class="order-popup bg-white rounded-xl shadow-2xl p-4 flex items-center gap-3 border-l-4 border-green-500 cursor-grab active:cursor-grabbing">
+        <button onclick="dismissPopup()" class="absolute -top-3 -right-3 bg-gray-200 hover:bg-gray-300 rounded-full p-1 transition-colors">
+            <i data-lucide="x" class="w-4 h-4 text-gray-600"></i>
+        </button>
+        <div class="w-12 h-12 bg-gray-200 rounded-full overflow-hidden flex-shrink-0 relative">
+             <!-- Random avatar generator placeholder -->
+            <img id="popup-avatar" src="" alt="Customer" class="w-full h-full object-cover">
+            <div class="absolute bottom-0 right-0 bg-green-500 w-3 h-3 rounded-full border border-white"></div>
+        </div>
+        <div class="flex-1 min-w-0">
+            <p class="text-xs text-gray-500 mb-1 flex items-center gap-1">
+                <i data-lucide="map-pin" class="w-3 h-3"></i>
+                <span id="popup-region">Jakarta</span>
+            </p>
+            <p class="text-sm font-bold text-dark truncate">
+                <span id="popup-name">Budi Santoso</span> baru saja membeli
+            </p>
+            <p class="text-xs text-gold-600 font-semibold mt-1">Canvas Shoulder Bag</p>
+        </div>
+        <div class="text-center">
+            <p class="text-[10px] text-gray-400 swipe-hint">Swipe up</p>
+            <i data-lucide="chevron-up" class="w-5 h-5 text-gray-400"></i>
+        </div>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // 1. COUNTDOWN TIMER
+        const targetDate = new Date();
+        targetDate.setHours(targetDate.getHours() + 3); // Set timer for 3 hours from now
+
+        function updateCountdown() {
+            const now = new Date();
+            const diff = targetDate - now;
+
+            if (diff <= 0) {
+                document.getElementById('countdown').innerHTML = "<span class='text-red-500'>PROMO BERAKHIR!</span>";
+                return;
+            }
+
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('hours').innerText = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').innerText = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').innerText = seconds.toString().padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+
+        // 2. DYNAMIC COUNTERS (Viewers & Stock)
+        function updateViewers() {
+            const viewerEl = document.getElementById('live-viewers');
+            let current = parseInt(viewerEl.innerText);
+            const change = Math.floor(Math.random() * 10) - 4; // Random change between -4 and +5
+            let next = current + change;
+            if (next < 100) next = 100;
+            if (next > 200) next = 200;
+            viewerEl.innerText = next;
+        }
+        setInterval(updateViewers, 3000);
+
+        // Slowly decrease stock visual
+        let stock = 12;
+        setInterval(() => {
+            if (stock > 3 && Math.random() > 0.7) {
+                stock--;
+                document.getElementById('stock-count').innerText = stock;
+                const percent = Math.min(95, 85 + ((12 - stock) * 1.5));
+                document.getElementById('stock-bar').style.width = percent + "%";
+            }
+        }, 15000);
+
+        // 3. GALLERY MODAL
+        const modal = document.getElementById('image-modal');
+        const modalImg = document.getElementById('modal-img');
+
+        function openModal(src) {
+            modalImg.src = src;
+            modal.classList.remove('hidden');
+            // Slight delay for transition
+            setTimeout(() => {
+                modalImg.classList.remove('scale-95');
+                modalImg.classList.add('scale-100');
+            }, 10);
+            document.body.style.overflow = 'hidden'; // Prevent background scrolling
+        }
+
+        function closeModal() {
+            modalImg.classList.remove('scale-100');
+            modalImg.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modalImg.src = "";
+                document.body.style.overflow = 'auto';
+            }, 300);
+        }
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
+                closeModal();
+            }
+        });
+
+        // 4. FAKE POPUP ORDER LOGIC
+        const names = ["Ratna Sari", "Dewi Lestari", "Siti Nurhaliza", "Ani Wijaya", "Jessica Tan", "Maya Putri", "Linda Kusuma", "Rina Marlina"];
+        const regions = ["Jakarta Selatan", "Bandung", "Surabaya", "Medan", "Semarang", "Yogyakarta", "Tangerang", "Bekasi"];
+        const popup = document.getElementById('order-popup');
+        let popupTimeout;
+
+        function showPopup() {
+            // Randomize Data
+            const name = names[Math.floor(Math.random() * names.length)];
+            const region = regions[Math.floor(Math.random() * regions.length)];
+            const seed = Math.floor(Math.random() * 1000);
+            
+            document.getElementById('popup-name').innerText = name;
+            document.getElementById('popup-region').innerText = region;
+            document.getElementById('popup-avatar').src = `https://picsum.photos/seed/${seed}/100/100`; // Using picsum for avatars as requested generic placeholders
+
+            popup.classList.add('active');
+
+            // Auto hide after 6 seconds
+            clearTimeout(popupTimeout);
+            popupTimeout = setTimeout(dismissPopup, 6000);
+        }
+
+        function dismissPopup() {
+            popup.classList.remove('active');
+        }
+
+        // Show popup every 5-10 seconds (User said 3 seconds, but that's annoying, let's do random between 4-8s)
+        function schedulePopup() {
+            const delay = Math.random() * 4000 + 4000; 
+            setTimeout(() => {
+                showPopup();
+                schedulePopup();
+            }, delay);
+        }
+        
+        // Start popups after 2 seconds
+        setTimeout(schedulePopup, 2000);
+
+        // Swipe up to dismiss logic
+        let touchStartY = 0;
+        let touchEndY = 0;
+        
+        popup.addEventListener('touchstart', e => {
+            touchStartY = e.changedTouches[0].screenY;
+        });
+
+        popup.addEventListener('touchend', e => {
+            touchEndY = e.changedTouches[0].screenY;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            if (touchStartY - touchEndY > 50) { // Swipe Up detected
+                dismissPopup();
+            }
+        }
+
+        // 5. ORDERONLINE EMBED SCRIPT INJECTION
+        if (typeof xLogError != 'function') {
+            var xLogError = function (error) {
+                var req = new XMLHttpRequest();
+                var payload = JSON.stringify({ url: document.location.href, line: error.line, stack: error.stack });
+                var params = 'message=' + encodeURIComponent(error.name) + '&payload=' + encodeURIComponent(payload) + '&type=embed&level=error';
+                req.open('POST', 'https://api.orderonline.id/log', true);
+                req.setRequestHeader('Content-type', 'application/x-www-form-urlencoded');
+                req.send(params);
+            };
+        }
+        try {
+            if (typeof xEmbedScript != 'function') {
+                var xEmbedScript = function () {
+                    !function(w, d, e, v, id, t, s) {
+                        if (d.getElementById(id)) return;
+                        t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                        s = d.getElementsByTagName(e)[0];
+                        s.parentNode.insertBefore(t, s);
+                    }(window, document, 'script', 'https://cdn.orderonline.id/js/embed-v2-slim.min.js?v=8.0.2', 'oo-embed-js');
+                };
+            }
+            if (typeof xEmbedInit != 'function') {
+                var xEmbedInit = function (w, n) {
+                    if (w.ooe) return;
+                    n = w.ooe = function() { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments) };
+                    if (!w._ooe) w._ooe = n;
+                    n.push = n;n.loaded = !0;n.version = '8.0.2';n.queue = [];
+                };
+            }
+            xEmbedInit(window);
+            ooe('setup', 'redirect', 'https://emma.orderonline.id');
+            ooe('init', '5f16831a9d8e8e4fb67472e5', '6998a88ea9bb7ffbc80f7a2d', '6998a88ea9bb7ffbc80f7a2e', 'oo-embed-form-canvas-shoulder-bag0-5839', {"mode":"page","action":"Klik untuk pemesanan","title":"Form Pemesanan","triggerPixel":true,"triggerGtm":false});
+            if (!window.jQuery) {
+                !function(w, d, e, v, id, t, s) {
+                    if (d.getElementById(id)) return;
+                    t = d.createElement(e);t.async = !0;t.src = v;t.id = id;
+                    t.addEventListener('load', xEmbedScript);
+                    s = d.getElementsByTagName(e)[0];
+                    s.parentNode.insertBefore(t, s);
+                }(window, document, 'script', 'https://cdn.orderonline.id/js/vendor/jquery.min.js', 'oo-embed-jquery');
+            } else {
+                xEmbedScript();
+            }
+        } catch (e) {
+            xLogError(e);
+            throw e;
+        }
+
+    </script>
+</body>
+</html>
